@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ma To-Do List</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <nav aria-label="Navigation">
+      <a href="../">Retour à l'accueil</a>
+    </nav>
+    <h1>Ma To-Do List</h1>
+    <p>Note tes tâches, coche-les quand elles sont finies.</p>
+  </header>
+
+  <main class="contenu">
+    <section class="application" aria-labelledby="titre-taches">
+      <h2 id="titre-taches">Mes tâches</h2>
+
+      <!-- Formulaire d'ajout : fonctionne avec le bouton et la touche Entrée -->
+      <form id="formulaire-tache" novalidate>
+        <label for="nouvelle-tache">Nouvelle tâche</label>
+        <div class="ligne-saisie">
+          <input type="text" id="nouvelle-tache" name="nouvelle-tache" maxlength="100" autocomplete="off" placeholder="Ex. : réviser le chapitre DOM" aria-describedby="erreur">
+          <button type="submit" class="bouton-principal">Ajouter</button>
+        </div>
+        <p class="erreur" id="erreur" role="alert"></p>
+      </form>
+
+      <!-- Filtres -->
+      <div class="filtres" role="group" aria-label="Filtrer les tâches">
+        <button type="button" class="bouton-filtre" id="bouton-toutes" aria-pressed="true">Toutes</button>
+        <button type="button" class="bouton-filtre" id="bouton-actives" aria-pressed="false">Actives</button>
+        <button type="button" class="bouton-filtre" id="bouton-terminees" aria-pressed="false">Terminées</button>
+      </div>
+
+      <p class="compteur" id="compteur"></p>
+
+      <ul class="liste-taches" id="liste-taches"></ul>
+      <p class="vide" id="vide"></p>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>Mini-projet 3 – TP Programmation Web</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
