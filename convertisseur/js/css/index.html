@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convertisseur d'unités</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <nav aria-label="Navigation">
+      <a href="../">Retour à l'accueil</a>
+    </nav>
+    <h1>Convertisseur d'unités</h1>
+    <p>Longueur, masse ou température : le résultat s'affiche pendant que tu tapes.</p>
+  </header>
+
+  <main class="contenu">
+    <section class="convertisseur" aria-labelledby="titre-conversion">
+      <h2 id="titre-conversion">Ma conversion</h2>
+
+      <form id="formulaire-conversion" novalidate>
+        <div class="champ">
+          <label for="categorie">Catégorie</label>
+          <select id="categorie" name="categorie">
+            <option value="longueur">Longueur</option>
+            <option value="masse">Masse</option>
+            <option value="temperature">Température</option>
+          </select>
+        </div>
+
+        <div class="champ">
+          <label for="valeur">Valeur à convertir</label>
+          <input type="text" id="valeur" name="valeur" value="1" inputmode="decimal" autocomplete="off" aria-describedby="erreur">
+        </div>
+
+        <div class="unites">
+          <div class="champ">
+            <label for="unite-depart">De</label>
+            <select id="unite-depart" name="unite-depart"></select>
+          </div>
+
+          <button type="button" id="bouton-inverser" class="bouton-inverser" aria-label="Inverser les deux unités">⇄</button>
+
+          <div class="champ">
+            <label for="unite-arrivee">Vers</label>
+            <select id="unite-arrivee" name="unite-arrivee"></select>
+          </div>
+        </div>
+
+        <p class="erreur" id="erreur" role="alert"></p>
+
+        <div class="resultat">
+          <span class="resultat-titre">Résultat</span>
+          <output id="resultat" for="valeur unite-depart unite-arrivee">—</output>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>Mini-projet 4 – TP Programmation Web</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
