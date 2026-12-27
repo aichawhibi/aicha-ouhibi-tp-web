@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dar Zitouna – Restaurant tunisien</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="barre">
+      <a class="logo" href="#accueil">Dar Zitouna</a>
+
+      <!-- Bouton hamburger : visible seulement sur mobile -->
+      <button type="button" class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+        <span class="trait"></span>
+        <span class="trait"></span>
+        <span class="trait"></span>
+      </button>
+
+      <nav class="navigation" aria-label="Navigation principale">
+        <ul class="menu" id="menu-principal">
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#carte">La carte</a></li>
+          <li><a href="#a-propos">À propos</a></li>
+          <li><a href="#reservation">Réservation</a></li>
+          <li><a href="../">Retour à mes projets</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="titre-accueil">
+      <h1 id="titre-accueil">Dar Zitouna</h1>
+      <p>Cuisine tunisienne faite maison, au cœur de la médina.</p>
+      <a class="bouton" href="#reservation">Réserver une table</a>
+    </section>
+
+    <section class="section" id="carte" aria-labelledby="titre-carte">
+      <h2 id="titre-carte">La carte</h2>
+      <p class="intro">Tous nos plats sont préparés chaque jour avec des produits frais.</p>
+
+      <div class="grille-plats">
+        <article class="plat">
+          <div class="plat-image"><img src="images/brik.svg" alt="Brik à l'œuf doré servi avec un citron" width="400" height="300"></div>
+          <div class="plat-texte">
+            <h3>Brik à l'œuf</h3>
+            <p>Feuille croustillante, œuf coulant, thon et persil.</p>
+            <p class="prix">6,5 DT</p>
+          </div>
+        </article>
+
+        <article class="plat">
+          <div class="plat-image"><img src="images/salade-mechouia.svg" alt="Salade méchouia de poivrons et tomates grillés" width="400" height="300"></div>
+          <div class="plat-texte">
+            <h3>Salade méchouia</h3>
+            <p>Poivrons et tomates grillés, huile d'olive, olives.</p>
+            <p class="prix">7 DT</p>
+          </div>
+        </article>
+
+        <article class="plat">
+          <div class="plat-image"><img src="images/couscous.svg" alt="Couscous à l'agneau avec carottes" width="400" height="300"></div>
+          <div class="plat-texte">
+            <h3>Couscous à l'agneau</h3>
+            <p>Semoule fine, agneau tendre, légumes de saison.</p>
+            <p class="prix">18 DT</p>
+          </div>
+        </article>
+
+        <article class="plat">
+          <div class="plat-image"><img src="images/poisson-grille.svg" alt="Poisson grillé avec une rondelle de citron" width="400" height="300"></div>
+          <div class="plat-texte">
+            <h3>Poisson grillé</h3>
+            <p>Pêche du jour grillée, citron et harissa maison.</p>
+            <p class="prix">22 DT</p>
+          </div>
+        </article>
+
+        <article class="plat">
+          <div class="plat-image"><img src="images/makroudh.svg" alt="Makroudh, pâtisseries de semoule aux dattes" width="400" height="300"></div>
+          <div class="plat-texte">
+            <h3>Makroudh</h3>
+            <p>Pâtisserie de semoule fourrée aux dattes et au miel.</p>
+            <p class="prix">5 DT</p>
+          </div>
+        </article>
+
+        <article class="plat">
+          <div class="plat-image"><img src="images/the-menthe.svg" alt="Verre de thé à la menthe" width="400" height="300"></div>
+          <div class="plat-texte">
+            <h3>Thé à la menthe</h3>
+            <p>Thé vert, menthe fraîche et pignons de pin.</p>
+            <p class="prix">3 DT</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-claire" id="a-propos" aria-labelledby="titre-apropos">
+      <h2 id="titre-apropos">À propos</h2>
+      <p>Dar Zitouna est né de l'envie de partager la cuisine de notre famille. Les recettes passent de génération en génération, des épices au bon pain du matin.</p>
+      <p>Dans notre maison traditionnelle, on mange lentement, en discutant. Que vous veniez pour un déjeuner rapide ou un dîner entre amis, vous êtes les bienvenus.</p>
+    </section>
+
+    <section class="section" id="reservation" aria-labelledby="titre-reservation">
+      <h2 id="titre-reservation">Réserver une table</h2>
+
+      <form id="formulaire-reservation" novalidate>
+        <div class="champ">
+          <label for="nom">Nom et prénom</label>
+          <input type="text" id="nom" name="nom" autocomplete="name" aria-describedby="erreur-nom">
+          <p class="erreur" id="erreur-nom"></p>
+        </div>
+
+        <div class="champ">
+          <label for="date">Date de la réservation</label>
+          <input type="date" id="date" name="date" aria-describedby="erreur-date">
+          <p class="erreur" id="erreur-date"></p>
+        </div>
+
+        <div class="champ">
+          <label for="personnes">Nombre de personnes</label>
+          <input type="number" id="personnes" name="personnes" min="1" max="12" value="2" aria-describedby="erreur-personnes">
+          <p class="erreur" id="erreur-personnes"></p>
+        </div>
+
+        <button type="submit" class="bouton">Envoyer ma demande</button>
+        <p class="confirmation" id="confirmation" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pied" id="contact">
+    <div class="pied-contenu">
+      <section aria-labelledby="titre-horaires">
+        <h2 id="titre-horaires">Horaires</h2>
+        <ul>
+          <li>Mardi au dimanche : 12h – 15h et 19h – 23h</li>
+          <li>Lundi : fermé</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titre-coordonnees">
+        <h2 id="titre-coordonnees">Coordonnées</h2>
+        <address>
+          12 rue de la Médina, 1008 Tunis<br>
+          Téléphone : +216 70 000 000<br>
+          E-mail : contact@darzitouna.example
+        </address>
+      </section>
+    </div>
+    <p class="mentions">Mini-projet 2 – TP Programmation Web</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

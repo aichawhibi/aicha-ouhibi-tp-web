@@ -1,0 +1,380 @@
+/* ===== Variables ===== */
+:root {
+  --bleu: #1d4e89;
+  --bleu-fonce: #12263a;
+  --jaune: #f2b705;
+  --fond: #f4f7fb;
+  --surface: #ffffff;
+  --encre: #12263a;
+  --encre-douce: #4a5d70;
+  --bordure: #c5d3e0;
+  --erreur: #b02a3d;
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* évite que le menu fixe cache les titres */
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Focus clavier visible */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid var(--jaune);
+  outline-offset: 2px;
+}
+
+/* ===== En-tête et navigation (mobile d'abord) ===== */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bleu-fonce);
+}
+
+.barre {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Bouton hamburger */
+.bouton-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.6rem;
+  background: transparent;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.trait {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background: #ffffff;
+}
+
+.navigation {
+  width: 100%;
+}
+
+/* Sur mobile, le menu est caché jusqu'au clic sur le hamburger */
+.menu {
+  display: none;
+  flex-direction: column;
+  margin: 0;
+  padding: 0.5rem 0 0;
+  list-style: none;
+}
+
+.menu.ouvert {
+  display: flex;
+}
+
+.menu a {
+  display: block;
+  padding: 0.75rem 0.5rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-top: 1px solid #2c4a68;
+}
+
+.menu a:hover {
+  color: var(--jaune);
+}
+
+/* ===== Accueil ===== */
+.hero {
+  padding: 4rem 1rem;
+  background: var(--bleu);
+  color: #ffffff;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 10vw, 4.5rem);
+}
+
+.hero p {
+  margin: 0.75rem 0 1.5rem;
+  font-size: 1.2rem;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.8rem 1.75rem;
+  background: var(--jaune);
+  color: var(--bleu-fonce);
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.bouton:hover {
+  background: #ffd043;
+  transform: translateY(-2px);
+}
+
+/* ===== Sections ===== */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+.section-claire {
+  max-width: none;
+  background: var(--surface);
+}
+
+.section-claire > * {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section h2 {
+  margin-bottom: 1rem;
+  color: var(--bleu);
+  font-size: 2rem;
+}
+
+.section-claire p + p {
+  margin-top: 1rem;
+}
+
+.intro {
+  margin-bottom: 1.5rem;
+  color: var(--encre-douce);
+}
+
+/* ===== Carte des plats (Grid) ===== */
+.grille-plats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.plat {
+  overflow: hidden;
+  background: var(--surface);
+  border: 2px solid var(--bordure);
+  border-radius: 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.plat:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(18, 38, 58, 0.18);
+}
+
+.plat-image {
+  overflow: hidden;
+}
+
+.plat-image img {
+  width: 100%;
+  transition: transform 0.4s ease;
+}
+
+.plat:hover .plat-image img {
+  transform: scale(1.08);
+}
+
+.plat-texte {
+  padding: 1rem;
+}
+
+.plat-texte h3 {
+  font-size: 1.25rem;
+}
+
+.plat-texte p {
+  color: var(--encre-douce);
+}
+
+.plat-texte .prix {
+  margin-top: 0.5rem;
+  color: var(--bleu);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* ===== Formulaire de réservation ===== */
+form {
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 2px solid var(--bordure);
+  border-radius: 16px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  padding: 0.7rem 0.75rem;
+  background: #ffffff;
+  color: var(--encre);
+  border: 2px solid var(--encre-douce);
+  border-radius: 10px;
+  font: inherit;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--erreur);
+}
+
+.erreur {
+  min-height: 1.2rem;
+  color: var(--erreur);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+form .bouton {
+  align-self: flex-start;
+}
+
+.confirmation {
+  color: #1b7f57;
+  font-weight: 600;
+}
+
+/* ===== Pied de page ===== */
+.pied {
+  padding: 2.5rem 1rem 1.5rem;
+  background: var(--bleu-fonce);
+  color: #ffffff;
+}
+
+.pied-contenu {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.pied h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.pied ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pied address {
+  font-style: normal;
+}
+
+.mentions {
+  margin-top: 2rem;
+  text-align: center;
+  color: #b6c4d3;
+  font-size: 0.9rem;
+}
+
+/* ===== Mouvement réduit ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+/* ===== Grand écran : barre horizontale, plus de hamburger ===== */
+@media (min-width: 768px) {
+  .bouton-menu {
+    display: none;
+  }
+
+  .navigation {
+    width: auto;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  .menu a {
+    padding: 0.5rem 0.75rem;
+    border-top: none;
+  }
+
+  .pied-contenu {
+    grid-template-columns: 1fr 1fr;
+  }
+}
