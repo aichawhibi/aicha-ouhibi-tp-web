@@ -1,0 +1,202 @@
+/* ===== Variables ===== */
+:root {
+  --fond: #e6eef5;
+  --surface: #ffffff;
+  --encre: #12263a;
+  --encre-douce: #4a5d70;
+  --accent: #1f5fd0;
+  --erreur: #b02a3d;
+  --bordure: #c5d3e0;
+  --rayon: 16px;
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* ===== En-tête et pied de page ===== */
+.entete {
+  padding: 1.5rem 1rem 1rem;
+  text-align: center;
+}
+
+.entete h1 {
+  margin-top: 1rem;
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  letter-spacing: -0.02em;
+}
+
+.entete p {
+  margin-top: 0.4rem;
+  color: var(--encre-douce);
+}
+
+.pied {
+  margin-top: auto;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--encre-douce);
+  font-size: 0.9rem;
+}
+
+/* ===== Carte du convertisseur ===== */
+.contenu {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.convertisseur {
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 2px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+
+.convertisseur h2 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ===== Champs ===== */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  background: #ffffff;
+  color: var(--encre);
+  border: 2px solid var(--encre-douce);
+  border-radius: 10px;
+  font: inherit;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--erreur);
+}
+
+.unites {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+/* ===== Bouton d'inversion ===== */
+.bouton-inverser {
+  align-self: center;
+  width: 3rem;
+  height: 3rem;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.bouton-inverser:hover {
+  transform: rotate(180deg);
+}
+
+/* Focus clavier visible */
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 4px solid #f2a900;
+  outline-offset: 2px;
+}
+
+/* ===== Erreur et résultat ===== */
+.erreur {
+  min-height: 1.5rem;
+  color: var(--erreur);
+  font-weight: 600;
+}
+
+.resultat {
+  padding: 1rem;
+  background: var(--fond);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.resultat-titre {
+  display: block;
+  color: var(--encre-douce);
+  font-size: 0.9rem;
+}
+
+output {
+  display: block;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ===== Écrans plus larges ===== */
+@media (min-width: 600px) {
+  .convertisseur {
+    padding: 2rem;
+  }
+
+  .unites {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .bouton-inverser {
+    flex-shrink: 0;
+    align-self: flex-end;
+    margin-bottom: 0.2rem;
+  }
+}
