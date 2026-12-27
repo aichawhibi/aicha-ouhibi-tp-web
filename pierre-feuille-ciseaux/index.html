@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pierre, feuille, ciseaux</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <h1>Pierre, feuille, ciseaux</h1>
+    <p>Le premier qui atteint 5 points gagne la partie.</p>
+  </header>
+
+  <main class="jeu">
+    <!-- Tableau des scores -->
+    <section class="scores" aria-label="Scores">
+      <div class="score score-joueur">
+        <h2>Toi</h2>
+        <p class="score-valeur" id="score-joueur">0</p>
+      </div>
+      <p class="manche">Manche <span id="numero-manche">0</span></p>
+      <div class="score score-ordi">
+        <h2>Ordinateur</h2>
+        <p class="score-valeur" id="score-ordi">0</p>
+      </div>
+    </section>
+
+    <!-- Arène : derniers choix -->
+    <section class="arene" aria-label="Derniers choix">
+      <div class="carte-choix" id="carte-joueur">
+        <span class="symbole" id="choix-joueur" aria-hidden="true">?</span>
+        <span class="legende" id="nom-joueur">Ton choix</span>
+      </div>
+      <div class="carte-choix" id="carte-ordi">
+        <span class="symbole" id="choix-ordi" aria-hidden="true">?</span>
+        <span class="legende" id="nom-ordi">Choix de l'ordinateur</span>
+      </div>
+    </section>
+
+    <p class="message" id="message" role="status" aria-live="polite">Choisis pierre, feuille ou ciseaux pour commencer.</p>
+
+    <!-- Boutons de choix -->
+    <section class="choix" aria-label="Fais ton choix">
+      <button type="button" class="bouton-choix" id="bouton-pierre" aria-label="Pierre">
+        <span class="symbole" aria-hidden="true">✊</span>
+        <span>Pierre</span>
+      </button>
+      <button type="button" class="bouton-choix" id="bouton-feuille" aria-label="Feuille">
+        <span class="symbole" aria-hidden="true">✋</span>
+        <span>Feuille</span>
+      </button>
+      <button type="button" class="bouton-choix" id="bouton-ciseaux" aria-label="Ciseaux">
+        <span class="symbole" aria-hidden="true">✌️</span>
+        <span>Ciseaux</span>
+      </button>
+    </section>
+
+    <button type="button" class="bouton-rejouer" id="bouton-rejouer">Réinitialiser la partie</button>
+
+    <!-- Historique des manches -->
+    <section class="historique" aria-labelledby="titre-historique">
+      <h2 id="titre-historique">Historique des manches</h2>
+      <p class="historique-vide" id="historique-vide">Aucune manche jouée pour le moment.</p>
+      <ol class="liste-historique" id="liste-historique"></ol>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>Mini-projet 5 – TP Programmation Web</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
