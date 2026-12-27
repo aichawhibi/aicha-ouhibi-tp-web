@@ -1,0 +1,107 @@
+/* ===== Variables ===== */
+:root {
+  --fond: #e6eef5;
+  --surface: #ffffff;
+  --encre: #12263a;
+  --encre-douce: #4a5d70;
+  --lien: #1f5fd0;
+  --bordure: #c5d3e0;
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* ===== En-tête ===== */
+.entete {
+  padding: 2.5rem 1rem 1.5rem;
+  text-align: center;
+}
+
+.entete h1 {
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  letter-spacing: -0.02em;
+}
+
+.entete p {
+  margin-top: 0.3rem;
+  color: var(--encre-douce);
+}
+
+/* ===== Contenu ===== */
+.contenu {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.contenu h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.3rem;
+}
+
+.liste-projets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.liste-projets a {
+  display: block;
+  padding: 1rem;
+  background: var(--surface);
+  border: 2px solid var(--bordure);
+  border-radius: 12px;
+  color: var(--lien);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.liste-projets a:hover {
+  border-color: var(--lien);
+}
+
+.liste-projets a:focus-visible {
+  outline: 4px solid #f2a900;
+  outline-offset: 3px;
+}
+
+/* ===== Pied de page ===== */
+.pied {
+  margin-top: auto;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--encre-douce);
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
